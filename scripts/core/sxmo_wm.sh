@@ -144,6 +144,26 @@ swayinputevent() {
 		swaymsg "input type:$TOUCH_POINTER_ID events disabled" > /dev/null
 	fi
 }
+
+riverinputevent() {
+	if [ "$1" = "touchscreen" ]; then
+		TOUCH_POINTER_ID="touch*"
+	elif [ "$1" = "stylus" ]; then
+		TOUCH_POINTER_ID="tablet_tool*"
+	fi
+
+	if ! riverctl list-inputs | grep -q "$TOUCH_POINTER_ID"; then
+		printf "not found"
+		exit 0
+	fi
+
+	# river does not expose input device enabled/disabled states
+	if [ "$2" = on ]; then
+		riverctl input "$TOUCH_POINTER_ID" events enabled
+	elif [ "$2" = off ] ; then
+		riverctl input "$TOUCH_POINTER_ID" events disabled
+	fi
+}
 # }}}
 
 # focusedwindow {{{
