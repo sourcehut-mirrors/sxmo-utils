@@ -244,7 +244,7 @@ build_command() {
 	if echo "$exec" | grep -q '%u'; then # handle url file one by one
 		exec="$(echo "$exec" | sed 's|%u|"%s"|')"
 		if [ "true" = "$terminal" ]; then
-			command="$(echo "$file_paths" | xargs printf "$TERMCMD $exec & " | sed 's| $||')"
+			command="$(echo "$file_paths" | xargs printf "sxmo_terminal.sh $exec & " | sed 's| $||')"
 		else
 			command="$(echo "$file_paths" | xargs printf "$exec & " | sed -e 's|^ ||' -e 's| $||')"
 		fi
@@ -253,12 +253,12 @@ build_command() {
 		exec_after="$(echo "$exec" | awk -F'%U ' '{$1=""; print $0}')"
 		command="$exec_before $(echo "$file_paths" | xargs printf '"%s" ')${exec_after:+ $exec_after }&"
 		if [ "true" = "$terminal" ]; then
-			command="$TERMCMD $command"
+			command="sxmo_terminal.sh $command"
 		fi
 	else
 		command="$exec $(echo "$file_paths" | xargs printf '"%s" ')&"
 		if [ "true" = "$terminal" ]; then
-			command="$TERMCMD $command"
+			command="sxmo_terminal.sh $command"
 		fi
 	fi
 
