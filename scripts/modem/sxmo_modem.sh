@@ -26,7 +26,7 @@ cleanupnumber() {
 		return
 	fi
 
-	REFORMATTED="$(pnc find ${DEFAULT_COUNTRY:+-c "$DEFAULT_COUNTRY"} "$1")"
+	REFORMATTED="$(pnc find ${SXMO_DEFAULT_COUNTRY:+-c "$SXMO_DEFAULT_COUNTRY"} "$1")"
 	if [ -n "$REFORMATTED" ]; then
 		echo "$REFORMATTED"
 		return

@@ -11,7 +11,7 @@ envvars() {
 	[ -z "$SXMO_MENU" ] && export SXMO_MENU=dmenu
 	# shellcheck disable=SC2086
 	command -v $SXMO_TERMINAL "" >/dev/null || export SXMO_TERMINAL="st"
-	command -v "$KEYBOARD" >/dev/null || defaultkeyboard
+	command -v "$SXMO_KEYBOARD" >/dev/null || defaultkeyboard
 	[ -z "$MOZ_USE_XINPUT2" ] && export MOZ_USE_XINPUT2=1
 }
 
@@ -29,12 +29,12 @@ defaults() {
 
 defaultkeyboard() {
 	if command -v svkbd-mobile-intl >/dev/null; then
-		export KEYBOARD=svkbd-mobile-intl
+		export SXMO_KEYBOARD=svkbd-mobile-intl
 	elif command -v svkbd-mobile-plain >/dev/null; then
-		export KEYBOARD=svkbd-mobile-plain
+		export SXMO_KEYBOARD=svkbd-mobile-plain
 	else
 		#legacy
-		export KEYBOARD=svkbd-sxmo
+		export SXMO_KEYBOARD=svkbd-sxmo
 	fi
 }
 

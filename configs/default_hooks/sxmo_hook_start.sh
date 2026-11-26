@@ -82,8 +82,8 @@ case "$SXMO_WM" in
 		superctl start bonsaid
 		[ -n "$SXMO_MONITOR" ] && xrandr --output "$SXMO_MONITOR" --primary
 		# Set onboard to auto-hide in config first
-		if [ "$KEYBOARD" = "onboard" ]; then
-			onboard "$KEYBOARD_ARGS"
+		if [ "$SXMO_KEYBOARD" = "onboard" ]; then
+			onboard "$SXMO_KEYBOARD_ARGS"
 		fi
 		case "$SXMO_WM" in
 			i3)

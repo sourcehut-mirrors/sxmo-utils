@@ -10,7 +10,7 @@ envvars() {
 	[ -z "$SXMO_MENU" ] && export SXMO_MENU=bemenu
 	# shellcheck disable=SC2086
 	command -v $SXMO_TERMINAL "" >/dev/null || export SXMO_TERMINAL="foot"
-	command -v "$KEYBOARD" >/dev/null || export KEYBOARD=wvkbd-mobintl
+	command -v "$SXMO_KEYBOARD" >/dev/null || export SXMO_KEYBOARD=wvkbd-mobintl
 	[ -z "$MOZ_USE_XINPUT2" ] && export MOZ_USE_XINPUT2=1
 }
 

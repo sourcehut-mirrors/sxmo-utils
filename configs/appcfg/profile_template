@@ -14,7 +14,7 @@
 # You will sometime get SMS or calls from not
 #  country code prefixed phone numbers. To make
 #  it easy to fixup configure the default country.
-#export DEFAULT_COUNTRY=FR
+#export SXMO_DEFAULT_COUNTRY=FR
 
 ### Configuration Parameters ###
 
@@ -37,10 +37,10 @@ export TERMCMD="sxmo_terminal.sh"
 #export DMENU_WRAP_AROUND=1
 
 # Enable audio feedback on keypress
-#export KEYBOARD_ARGS="-o | clickclack -f $(xdg_data_path sxmo/keytap.wav)"
+#export SXMO_KEYBOARD_ARGS="-o | clickclack -f $(xdg_data_path sxmo/keytap.wav)"
 
 # Or, enable vibration feedback on keypress
-#export KEYBOARD_ARGS="-o | clickclack -V"
+#export SXMO_KEYBOARD_ARGS="-o | clickclack -V"
 
 # Set the scale factor in sway
 # export SXMO_SWAY_SCALE=2

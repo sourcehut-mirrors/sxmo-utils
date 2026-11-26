@@ -40,7 +40,7 @@ fi
 printf "superd "
 /usr/bin/superctl --version
 pactl info
-"$KEYBOARD" -v
+"$SXMO_KEYBOARD" -v
 /usr/bin/mmcli --version | head -n 1
 uname -m
 . /etc/os-release

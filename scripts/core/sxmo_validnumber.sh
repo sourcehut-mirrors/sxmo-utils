@@ -19,7 +19,7 @@ if pnc valid "$1"; then
 	returnvalid "$1"
 fi
 
-REFORMATTED="$(pnc find ${DEFAULT_COUNTRY:+-c "$DEFAULT_COUNTRY"} "$1")"
+REFORMATTED="$(pnc find ${SXMO_DEFAULT_COUNTRY:+-c "$SXMO_DEFAULT_COUNTRY"} "$1")"
 if pnc valid "$REFORMATTED"; then
 	printf %s "$REFORMATTED"
 	exit

@@ -1179,15 +1179,15 @@ The default values for environment variables are set in
 *~/.profile*. Sxmo itself defines the following variables, in alphabetical order:
 
 
-*DEFAULT_COUNTRY*
+*SXMO_DEFAULT_COUNTRY*
 	String to indicate the default country sxmo should fallback to when the
 	phone numbers are not country code prefixed. Should be set to a country code
 	(iso-3166) such as *FR* for France, *DE* for Germany, *US* for the Unites
 	States. See CONTACTS.
-*KEYBOARD*
+*SXMO_KEYBOARD*
 	the virtual keyboard used, defaults to *svkbd-mobile-intl* (_svkbd_(1)) on
 	Xorg on *wvkbd-mobile-intl* on Wayland. (_wvkbd_(1))
-*KEYBOARD_ARGS*
+*SXMO_KEYBOARD_ARGS*
 	parameters to pass to the virtual keyboard upon launch
 *SXMO_BLOCKDIR*
 	blocked number metadata (~/.local/share/modem/block).

@@ -19,7 +19,7 @@ finish() {
 }
 
 sxmo_keyboard.sh close
-KEYBOARD_ARGS="-l dialer" sxmo_keyboard.sh open 2>/dev/null
+SXMO_KEYBOARD_ARGS="-l dialer" sxmo_keyboard.sh open 2>/dev/null
 trap 'finish' INT TERM EXIT
 
 printf "DTMF tone: "
