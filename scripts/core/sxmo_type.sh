@@ -36,7 +36,7 @@ wtype_to_xdotool() {
 }
 
 case "$SXMO_WM" in
-	sway)
+	sway|river)
 		wtype "$@"
 		;;
 	dwm|i3)
