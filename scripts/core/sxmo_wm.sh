@@ -96,7 +96,7 @@ _helpinputevent() {
 	cat <<-EOF >&2
 		inputevent: probe/enable/disable input devices
 
-		Usage: <kind> [command]
+		Usage: (<kind> [command])...
 
 		Kinds:
 		  - touchscreen
@@ -134,6 +134,10 @@ xorginputevent() {
 	elif [ "$command" = off ] && [ "$current" != off ] ; then
 		xinput disable "$target"
 	fi
+
+	if [ "$#" -gt 0 ]; then
+		xorginputevent "$@"
+	fi
 }
 
 swayinputevent() {
@@ -156,6 +160,9 @@ swayinputevent() {
 		if [ "$command" = get ]; then
 			printf "not found\n"
 		fi
+		if [ "$#" -gt 0 ]; then
+			swayinputevent "$@"
+		fi
 		return
 	fi
 
@@ -172,6 +179,10 @@ swayinputevent() {
 		swaymsg "input type:$target events enabled" > /dev/null
 	elif [ "$command" = off ] && [ "$current" != off ] ; then
 		swaymsg "input type:$target events disabled" > /dev/null
+	fi
+
+	if [ "$#" -gt 0 ]; then
+		swayinputevent "$@"
 	fi
 }
 
@@ -197,6 +208,10 @@ riverinputevent() {
 		riverctl input "$target" events enabled
 	elif [ "$command" = off ] ; then
 		riverctl input "$target" events disabled
+	fi
+
+	if [ "$#" -gt 0 ]; then
+		riverinputevent "$@"
 	fi
 }
 # }}}

@@ -22,7 +22,7 @@ with them, in a unified way.
 
 *display* <on|off>
 	Power the output devices on or off.
-*inputevent* <touchscreen|stylus> <get|on|off>
+*inputevent* (<touchscreen|stylus> <get|on|off>)...
 	Probe, enable or disable input devices.
 *focusedwindow*
 	Display the app name and title of the focused window.
