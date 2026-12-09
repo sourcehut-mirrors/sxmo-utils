@@ -24,8 +24,8 @@ _string_ (default)
 	???: PHONENUMBER if not.
 
 *--all* [--no-groups]
-	Return all the contacts in *only* in your contact book. With --no-group avoids
-	groups. The output will be CONTACTNAME: PHONENUMBER.
+	Return all the contacts in *only* in your contact book. With --no-group
+	avoids groups. The output will be CONTACTNAME: PHONENUMBER.
 
 *--no-groups*
 	Return all the contacts in your contact book *and* all the phone numbers
@@ -63,7 +63,7 @@ _string_ (default)
 number that has ever texted or called you.
 
 ~/.config/sxmo/contacts.tsv - a TSV file containing contacts in the format
-PHONENUMBER tab CONTACTNAME 
+PHONENUMBER tab CONTACTNAME
 
 # COPYRIGHT
 

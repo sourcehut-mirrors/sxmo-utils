@@ -16,8 +16,9 @@ Sxmo provides an interface that is notably different from most other mobile
 interfaces, especially in the degree of customisability, so reading this manual
 is *strongly* recommended.
 
-If you're just looking for a quick getting started guide with videos demonstrating
-various gestures, then check https://sxmo.org/docs/gettingstarted .
+If you're just looking for a quick getting started guide with videos
+demonstrating various gestures, then check https://sxmo.org/docs/gettingstarted
+.
 
 # DESCRIPTION
 
@@ -30,13 +31,14 @@ All POSIX shell scripts provided by sxmo comply to the naming pattern
 central feature of sxmo, are named *sxmo_hook_\*.sh* and a specifically designed
 to be editable by users. See HOOKS.
 
-## TABLE OF CONTENTS 
+## TABLE OF CONTENTS
 
 A brief overview of sxmo's features (in order of presentation):
 
 - *Autologin*: sxmo uses _tinydm_(1) to automatically log you into the window
   manager of your choice. See INITIALIZATION.
-- *Logging*: sxmo write logs to *~/.local/state/sxmo.log* and others. See LOGGING.
+- *Logging*: sxmo write logs to *~/.local/state/sxmo.log* and others. See
+  LOGGING.
 - *Services*: sxmo relies on various background services (deamons) that monitor
   various aspects of your device to provide functionality. See SERVICES.
 - *Customizable hooks*: sxmo has many hooks (small shell scripts) which allow
@@ -45,19 +47,19 @@ A brief overview of sxmo's features (in order of presentation):
   compact, and customizable statusbar. See STATUSBAR.
 - *Multiple forms of input*: sxmo handles input from hardware buttons, gestures,
   touchscreen, stylus, and hardware and onscreen keyboards. See INPUT.
-- *Fully customizable menus*: sxmo uses _bemenu_(1), _wofi_(1), or _dmenu_(1) for fully
-  customizable menus which are context-sensitive (if in an application, it will
-  open a menu of options for that application). Moreover, sxmo provides
-  an *Apps Menu* and a *Scripts Menu* which are also customizable; a *Files
-  Menu* which allows you to browser your filesystem via _sxmo_files.sh_(1); various
-  menus for *Configuration* and more. See MENUS.
+- *Fully customizable menus*: sxmo uses _bemenu_(1), _wofi_(1), or _dmenu_(1)
+  for fully customizable menus which are context-sensitive (if in an
+  application, it will open a menu of options for that application). Moreover,
+  sxmo provides an *Apps Menu* and a *Scripts Menu* which are also
+  customizable; a *Files Menu* which allows you to browser your filesystem
+  via _sxmo_files.sh_(1); various menus for *Configuration* and more. See MENUS.
 - *Window management*: sxmo uses tiling window managers, which makes for a nice
   fit on mobile devices. See WINDOW MANAGEMENT.
 - *Autosuspend, screen blanking, and locking*: sxmo uses a state
-  mechanism that allows automatically suspends the device when idle (unless certain
-  programs block it); it blanks the
-  screen and locks the input while in a phone call and the phone is near your face.
-  A locker screen _peanutbutter_(1) is also available for more secure locking. 
+  mechanism that allows automatically suspends the device when idle (unless
+  certain programs block it); it blanks the screen and locks the input while
+  in a phone call and the phone is near your face.
+  A locker screen _peanutbutter_(1) is also available for more secure locking.
   See STATES AND SUSPENSION.
 - *Smart cronjobs*: sxmo uses _crond_(1) to handle cronjobs and a special
   program called _mnc_(1) to wake the phone up in time to execute cron jobs.
@@ -66,17 +68,19 @@ A brief overview of sxmo's features (in order of presentation):
   attachments), and receive and make phone calls. See CALLS AND TEXTING.
 - *Contact management*: sxmo has a script called _sxmo_contacts.sh_(1) which
   allows you to manage contacts. See CONTACTS.
-- *Network configuration*: sxmo has a *Networks Menu* which uses _nmcli_(1) to setup
-  wifi and mobile data, including hotspots. See NETWORK CONFIGURATION.
+- *Network configuration*: sxmo has a *Networks Menu* which uses _nmcli_(1)
+  to setup wifi and mobile data, including hotspots. See NETWORK CONFIGURATION.
 - *Audio support*: sxmo has full audio support via _pipewire_(1) and
   _pulseaudio_(1), and routes audio while a phone call via _callaudiod_(1). See
   AUDIO.
 - *Bluetooth support*: sxmo has a *Bluetooth Menu* which uses _bluetoothctl_(1)
   to manage bluetooth devices.
-- *Upgrading and migration*: sxmo has a migration tool called _sxmo_migrate.sh_(1) which
-  allows you to easily keep your custom hooks and configs up-to-date. See UPDATING.
-- *Notifications system*: sxmo has an internal notifications system for texts and
-  missed calls, including popups, led management, and sounds. See NOTIFICATIONS.
+- *Upgrading and migration*: sxmo has a migration tool called
+  _sxmo_migrate.sh_(1) which allows you to easily keep your custom hooks
+  and configs up-to-date. See UPDATING.
+- *Notifications system*: sxmo has an internal notifications system for
+  texts and missed calls, including popups, led management, and sounds. See
+  NOTIFICATIONS.
 - *Miscellaneous*: Screen rotation, camera. See MISC.
 - *Multiple devices*: sxmo supports many different kinds of devices, and users
   can easily add more. See DEVICES.
@@ -94,7 +98,8 @@ And more (not documented here):
 Sxmo was presented at LibrePlanet 2022, you can watch the video at
 https://framatube.org/w/dHBrnMQeEt8Mq82KxV4zKm .
 
-If you encounter any bugs, want to request features, or have questions. See BUGS AND SUPPORT.
+If you encounter any bugs, want to request features, or have questions. See
+BUGS AND SUPPORT.
 
 # INITIALIZATION
 
@@ -123,10 +128,10 @@ SERVICES. You can edit the start hook to start additional services.
 
 You can edit *~/.config/sxmo/profile* to override certain common environmental
 variables such as background image. This will be loaded for every shell
-environment. See ENVIRONMENT. 
+environment. See ENVIRONMENT.
 
-Note that sxmo respects the xdg specification, e.g., $XDG_CACHE_HOME, $XDG_CONFIG_HOME,
-etc.
+Note that sxmo respects the xdg specification, e.g., $XDG_CACHE_HOME,
+$XDG_CONFIG_HOME, etc.
 
 HOOKS: _sxmo_hook_start.sh_ (what executes on startup)
 _sxmo_hook_wallpaper.sh_ (give the displayed wallpaper file path)
@@ -169,7 +174,7 @@ used.
 	_dunst_(1) is our notification daemon.
 
 *geoclue-agent*
-	Proxy location data to map applications. 
+	Proxy location data to map applications.
 
 *mmsd-tng*
 	_mmsd-tng_(1) manages incoming MMS messages.
@@ -181,21 +186,21 @@ used.
 	_pulseaudio_(1) is a sound server.
 
 *sxmo_autosuspend*
-	Manages automatic suspension after a certain idle time. 
+	Manages automatic suspension after a certain idle time.
 
 *sxmo_bg*
-	Sets the wallpaper, invokes _sxmo_hook_wallpaper.sh_ to obtain the wallpaper
-	filename.
+	Sets the wallpaper, invokes _sxmo_hook_wallpaper.sh_ to obtain the
+	wallpaper filename.
 
 *sxmo_battery_monitor*
-	This script monitors the battery status using _upower_(1) and ensures the
-	status bar is updated accordingly.
+	This script monitors the battery status using _upower_(1) and ensures
+	the status bar is updated accordingly.
 
 *sxmo_brightness*
 	Adjust screen brightness
 
 *sxmo_conky*
-	Starts conky (desktop widget) 
+	Starts conky (desktop widget)
 
 *sxmo_desktop_widget*
 	Starts the desktop widget via _sxmo_hook_desktop_widget.sh_ .
@@ -217,8 +222,8 @@ used.
 	It is powered by _nmcli_(1) and _dbus_monitor_(1).
 
 *sxmo_notificationmonitor*
-	Monitors for notifications and dispatches them to the notification daemon
-	(_sxmo_notifs.sh monitor_)
+	Monitors for notifications and dispatches them to the notification
+	daemon (_sxmo_notifs.sh monitor_)
 
 *sxmo_soundmonitor*
 	Monitors audio setup changes and updates the status bar accordingly.
@@ -236,7 +241,7 @@ used.
 	Hides the mouse pointer when not in use.
 
 *vvmd*
-	_vvmd_(1) is a lower-level daemon to receive visual voicemail. 
+	_vvmd_(1) is a lower-level daemon to receive visual voicemail.
 
 *wireplumber*
 	Session/policy manager for _pipewire_(1).
@@ -269,25 +274,26 @@ that are provided to the hook. A list of all available hooks in
 alphabetical order is provided below:
 
 *sxmo_hook_apps.sh*
-	Runs when display of the App menu is requested. Allows you to override the
-	apps displayed.
+	Runs when display of the App menu is requested. Allows you to override
+	the apps displayed.
 
 *sxmo_hook_block_suspend.sh*
-	Runs when the system wants to suspend and contains rules that check whether
-	suspension may happen or should be blocked because certain programs are
-	active.
+	Runs when the system wants to suspend and contains rules that check
+	whether suspension may happen or should be blocked because certain
+	programs are active.
 
 *sxmo_hook_contextmenu.sh*
-	Runs when a menu is loaded and an application is active. This hook defines
-	all the context menus. You may override or add menus for applications here.
+	Runs when a menu is loaded and an application is active. This hook
+	defines all the context menus. You may override or add menus for
+	applications here.
 
 *sxmo_hook_desktop_widget.sh*
-	Runs when the system starts to launch a desktop widget. Used to display the
-	clock via _conky_(1).
+	Runs when the system starts to launch a desktop widget. Used to
+	display the clock via _conky_(1).
 
 *sxmo_hook_discard.sh*
-	Runs asynchronously when you discard an incoming call. Stops the ringing
-	hook.
+	Runs asynchronously when you discard an incoming call. Stops the
+	ringing hook.
 
 *sxmo_hook_hangup.sh*
 	Runs when the user ends an incoming call.
@@ -296,62 +302,68 @@ alphabetical order is provided below:
 	Runs every time we load a script, you can override icons here.
 
 *sxmo_hook_inputhandler.sh*
-	Runs when a gesture is to be interpreted. This defines all kinds of actions
-	that may be triggered by gestures.
+	Runs when a gesture is to be interpreted. This defines all kinds of
+	actions that may be triggered by gestures.
 
 *sxmo_hook_lisgdstart.sh*
-	Runs when start of the gestured daemon (_lisgd_(1)) is requested. This hook
-	allows defining custom gestures.
+	Runs when start of the gestured daemon (_lisgd_(1)) is requested. This
+	hook allows defining custom gestures.
 
 *sxmo_hook_lock.sh*
-	Runs when the system enters a locked state where typically the screen is
-	still on but input is off. This is *NOT* the state lockers like
+	Runs when the system enters a locked state where typically the screen
+	is still on but input is off. This is *NOT* the state lockers like
 	_peanutbutter_(1) use.
 
 *sxmo_network_down.sh*
-	Runs after disconnecting from a network. Called by _sxmo_networkmonitor.sh_ .
+	Runs after disconnecting from a network. Called by
+	_sxmo_networkmonitor.sh_ .
 
 *sxmo_network_up.sh*
-	Runs after connecting to a new network. Called by _sxmo_networkmonitor.sh_ .
+	Runs after connecting to a new network. Called by
+	_sxmo_networkmonitor.sh_ .
 
 *sxmo_hook_network_pre_down.sh*
-	Runs when a network prepares to go down. Called by _sxmo_networkmonitor.sh_ .
+	Runs when a network prepares to go down. Called by
+	_sxmo_networkmonitor.sh_ .
 
 *sxmo_hook_network_pre_up.sh*
-	Runs when a network prepares to go up. Called by _sxmo_networkmonitor.sh_ .
+	Runs when a network prepares to go up. Called by
+	_sxmo_networkmonitor.sh_ .
 
 *sxmo_hook_notification.sh*
-	Runs when a notification is received. Runs once for each notification. May
-	be used for forwarding the notification over a network. Called by the
-	notification monitor (_sxmo_notifs.sh monitor_).
+	Runs when a notification is received. Runs once for each
+	notification. May be used for forwarding the notification over a
+	network. Called by the notification monitor (_sxmo_notifs.sh monitor_).
 
 *sxmo_hook_notifications.sh*
-	Runs when the number of the notifications changes, i.e. a new one comes in
-	or they are all cleared. This is used for generic things like enabling a LED
-	or playing a sound. Called by the notification monitor (_sxmo_notifs.sh
+	Runs when the number of the notifications changes, i.e. a new one
+	comes in or they are all cleared. This is used for generic things
+	like enabling a LED or playing a sound. Called by the notification
+	monitor (_sxmo_notifs.sh
 	monitor_).
 
 *sxmo_hook_missed_call.sh*
-	Runs when an incoming call was missed (not picked up). Stops the ringing
-	hook. Called by the modem monitor (_sxmo_modemmonitor.sh_).
+	Runs when an incoming call was missed (not picked up). Stops the
+	ringing hook. Called by the modem monitor (_sxmo_modemmonitor.sh_).
 
 *sxmo_hook_modem.sh*
-	Runs when the modem changes state, used for example to pop up the PIN entry
-	menu. Can be overridden to provide a PIN automatically. Called by the modem
-	monitor (_sxmo_modemmonitor.sh_).
+	Runs when the modem changes state, used for example to pop up the PIN
+	entry menu. Can be overridden to provide a PIN automatically. Called
+	by the modem monitor (_sxmo_modemmonitor.sh_).
 
 *sxmo_hook_mute_ring.sh*
 	Runs when the user requests to mute an incoming call. Stops the ringing.
 
 *sxmo_hook_pickup.sh*
-	Runs when the phone accepts an incoming call. This is used to stop the ringing.
+	Runs when the phone accepts an incoming call. This is used to stop
+	the ringing.
 
 *sxmo_hook_postwake.sh*
 	Runs after waking for suspension.
 
 *sxmo_hook_scripts.sh*
-	Runs when display of the Scripts menu is requested. Allows you to override
-	the scripts displayed.
+	Runs when display of the Scripts menu is requested. Allows you to
+	override the scripts displayed.
 
 *sxmo_hook_sendsms.sh*
 	Runs after you just sent a text message.
@@ -363,10 +375,11 @@ alphabetical order is provided below:
 	Runs when a restart of the modem is requested.
 
 *sxmo_hook_ring.sh*
-	Runs asynchronously when the phone receives an incoming call and is used to
-	play a ring tone. It is stopped again by other hooks (sxmo_hook_pickup.sh ,
-	sxmo_hook_discard.sh, sxmo_missed_call.sh, sxmo_hook_mute_ring.sh) and
-	called by the modem monitor (_sxmo_modemmonitor.sh_).
+	Runs asynchronously when the phone receives an incoming call and
+	is used to play a ring tone. It is stopped again by other hooks
+	(sxmo_hook_pickup.sh , sxmo_hook_discard.sh, sxmo_missed_call.sh,
+	sxmo_hook_mute_ring.sh) and called by the modem monitor
+	(_sxmo_modemmonitor.sh_).
 
 *sxmo_hook_rotate.sh*
 	Runs just after the screen was rotated (explicitly).
@@ -410,14 +423,17 @@ of the active window.
 The right part of the bar is the statusbar, powered by _sxmobar_(1). It presents
 status icons for the following:
 
-- GSM modem state icon (i.e. what state modemmanager reports, e.g. registered, initializing, etc.)
+- GSM modem state icon (i.e. what state modemmanager reports, e.g. registered,
+  initializing, etc.)
 - GSM network type icon (e.g. 2g, 3g, etc.).
 - GSM network strength icon.
 - Wifi icon (representing strength).
 - Battery icon (representing strength).
 - Microphone icon (enabled or disabled).
 - Sound icon (or headphone).
-- An icon also represents what "state" the device is in: unlock (open circle), lock (circle with slash), screenoff (filled circle), or proximity lock (circle with dot)
+- An icon also represents what "state" the device is in: unlock (open circle),
+  lock (circle with slash), screenoff (filled circle), or proximity lock
+  (circle with dot)
 - Time.
 
 HOOKS: _sxmo_hook_statusbar.sh_ (override look and feel of the statusbar),
@@ -427,11 +443,11 @@ SEE ALSO: _sxmobar_(1)
 
 # INPUT
 
-The main forms of input are *Hardware buttons* (power, raise volume, lower
-volume), *Touchscreen* (i.e., touching the screen), and *Gestures* (i.e., swipes).
-Sxmo also allows input for a *Hardware keyboard* (e.g., the pinephone keyboard
-case or a bluetooth keyboard) and a *Stylus*. Sxmo also supports a virtual
-keyboard (_svkbd_(1) on Xorg or _wvkbd_(1) on Wayland).
+The main forms of input are *Hardware buttons* (power, raise volume,
+lower volume), *Touchscreen* (i.e., touching the screen), and *Gestures*
+(i.e., swipes).  Sxmo also allows input for a *Hardware keyboard* (e.g.,
+the pinephone keyboard case or a bluetooth keyboard) and a *Stylus*. Sxmo
+also supports a virtual keyboard (_svkbd_(1) on Xorg or _wvkbd_(1) on Wayland).
 
 ## HARDWARE BUTTONS
 
@@ -445,7 +461,8 @@ button bindings are:
 
 *Volume Lower*:
 	- *1 tap*: Toggle virtual keyboard
-	- *2 taps*: Toggle the window manager layout state (between monocle/tile/bstack)
+	- *2 taps*: Toggle the window manager layout state (between
+	  monocle/tile/bstack)
 	- *3 taps (or hold)*: Kill app
 
 *Power button*:
@@ -482,8 +499,10 @@ The default swipe gestures are:
 
 - *1 finger right-to-left from right edge*: Focus next tag/workspace
 - *1 finger left-to-right from left edge*: Focus previous tag/workspace
-- *2 fingers right-to-left (anywhere)*: Move focused application to previous tag/workspace
-- *2 fingers left-to-right (anywhere)*: Move focused application to next tag/workspace
+- *2 fingers right-to-left (anywhere)*: Move focused application to previous
+  tag/workspace
+- *2 fingers left-to-right (anywhere)*: Move focused application to next
+  tag/workspace
 - *1 finger top-to-bottom along the left edge (held pressed)*: Volume down
 - *1 finger bottom-to-top from the top edge*: Show the application menu
 - *2 finger bottom-to-top from the top edge*: Show the system menu
@@ -494,8 +513,10 @@ The default swipe gestures are:
 - *3 finger top-to-bottom onto the bottom edge*: Kill the current active window
 - *1 finger from bottom-right corner, swiping diagonally*:  Rotate the screen
 - *1 finger from bottom-left corner, swiping diagonally*:  Lock the device
-- *1 finger left-to-right along the top edge (held pressed)*: Increase screen brightness
-- *1 finger right-to-left along the top edge (held pressed)*: Decrease screen brightness
+- *1 finger left-to-right along the top edge (held pressed)*: Increase
+  screen brightness
+- *1 finger right-to-left along the top edge (held pressed)*: Decrease
+  screen brightness
 
 There are various default gestures that translate to keypresses for the
 underlying application, this facilitates navigation in a variety of
@@ -504,8 +525,10 @@ keyboard:
 
 - *1 finger right-to-left onto the left edge*: Send Left arrow
 - *1 finger left-to-right onto the right edge*: Send Right arrow
-- *1 finger top-to-bottom along the right edge (held pressed)*: Send Key down (scroll down)
-- *1 finger bottom-to-top along the right edge (held pressed)*: Send Key up (scroll up)
+- *1 finger top-to-bottom along the right edge (held pressed)*: Send Key down
+  (scroll down)
+- *1 finger bottom-to-top along the right edge (held pressed)*: Send Key up
+  (scroll up)
 - *1 finger right-to-left along the bottom edge*: Send Backspace
 - *1 finger left-to-right along the bottom edge*: Send Return
 
@@ -551,13 +574,14 @@ buttons. On three button devices:
 - *Volume Lower* (lower button): Next item
 - *Power*: Select item
 
-You can also simply use the touchscreen to tap your selection if you'd like as well.
+You can also simply use the touchscreen to tap your selection if you'd like
+as well.
 
 The menu backend can be configured via the *$SXMO_MENU* environment variable,
 which you can set in your *~/.profile*. Supported menu backends are:
 
 - *dmenu* (only for Xorg)
-- *bemenu* 
+- *bemenu*
 - *wofi* (Wayland only)
 
 All are mediated via _sxmo_dmenu.sh_(1).
@@ -570,10 +594,11 @@ In addition to a Main Menu, each application can have its own Context Menu
 associated with it which defines functions unique to that application (e.g.,
 zoom in, zoom out, etc.).
 
-If no application is focused, swiping down from the top of the screen, or pressing
-the volume raise button once, will bring up the Main Menu.  If an application is
-focused, this will bring up the application's Context Menu instead.  (To access the
-Main Menu while an application is focussed, press the volume raise button twice.)
+If no application is focused, swiping down from the top of the screen,
+or pressing the volume raise button once, will bring up the Main Menu.
+If an application is focused, this will bring up the application's Context
+Menu instead.  (To access the Main Menu while an application is focussed,
+press the volume raise button twice.)
 
 You can close any open menu with a gesture: swipe straight up (vertically) onto
 the top edge of the screen and all the open menus will close. See INPUT.
@@ -597,7 +622,7 @@ completion (_sxmo_timer.sh_)
 (_sxmo_screenshot.sh_)
 - *Youtube*: Search youtube by keyword via a menu and then view in mpv, script
 based on idiotbox (https://codemadness.org/idiotbox.html. (_sxmo_youtube.sh_)
-- *Youtube (audio)*: Like above, but audio-only 
+- *Youtube (audio)*: Like above, but audio-only
 - *Weather*: United States weather forecast (by zipcode) menu script
 - *RSS*: Aggregates RSS feeds and let's you view by timespan menu script (based
   on _sfeed_(1)
@@ -610,6 +635,7 @@ place a shell script in the *~/.config/sxmo/userscripts/* directory.
   following the appmenu format *<icon> <name> ^ <should-return-to-menu> ^
   <script-path-or-command>* one entry per line. Example:
 
+; editorconfig-checker-disable-next-line
 ```
 $icon_wtr Weather ^ 0 ^ sxmo_terminal.sh -f "Sxmo:size=5" sh -c "curl http://wttr.in/ | less -SR"
 ```
@@ -649,7 +675,7 @@ SEE _sxmo_files.sh_(1).
 ## CONFIG MENU
 
 The configuration menu provides access to various toggles for enabling,
-disabling background services. 
+disabling background services.
 
 Further configuration is done using environment variables which are set in
 ~/.config/sxmo/profile . See ENVIRONMENT. Various tools can also be configured
@@ -666,22 +692,24 @@ Window management is done using menus. When you do a long press on the volume up
 hardware button, the window management menu will pop up and allow to switch
 layouts when multiple windows are open, and to close windows.
 
-Windows can also be conveniently closed via a quick gesture; move with two fingers
-down onto the bottom edge of the screen to close the focussed window. Focussing
-windows is done by simply tapping them on the touchscreen.
+Windows can also be conveniently closed via a quick gesture; move with
+two fingers down onto the bottom edge of the screen to close the focussed
+window. Focussing windows is done by simply tapping them on the touchscreen.
 
 # STATES AND SUSPENSION
 
 Sxmo recognizes five basic states:
 
 - *Unlocked* (unlock): Screen is on; touchscreen is enabled.
-- *Locked* (lock): Screen is on; touchscreen is disabled. 
-- *Screenoff* (screenoff): Screen is off; touchscreen is disabled. The led will also blink
-  purple every few seconds to indicate that you are in this state.
-- *Proximity Lock* (proximitylock/unlock): When close to your face, the screen will be off and touchscreen disabled; when
-  far from your face, screen will be on and touchscreen enabled. This is used
-  during phone calls, for instance.
-- *Suspend*: The device is asleep in a low-power mode. 
+- *Locked* (lock): Screen is on; touchscreen is disabled.
+- *Screenoff* (screenoff): Screen is off; touchscreen is disabled. The led
+  will also blink purple every few seconds to indicate that you are in
+  this state.
+- *Proximity Lock* (proximitylock/unlock): When close to your face, the
+  screen will be off and touchscreen disabled; when far from your face,
+  screen will be on and touchscreen enabled. This is used during phone calls,
+  for instance.
+- *Suspend*: The device is asleep in a low-power mode.
 
 A schema illustrates the transition between states:
 
@@ -698,8 +726,9 @@ there are two states:
 
 On e-ink display devices, such e-readers we often only have one state:
 
-- *unlock*: The screen stays on while the device is suspended, which means that the power button is only a refresh of
-  the suspension idle timeout, and a way to bring back interactivity.
+- *unlock*: The screen stays on while the device is suspended, which means
+  that the power button is only a refresh of the suspension idle timeout,
+  and a way to bring back interactivity.
 
 Sxmo will also *suspend* on most devices, when this feature is available.
 
@@ -711,8 +740,8 @@ The usual workflow is this.
 
 - If the phone is in the *unlock* state (default when you boot up) and you wish
   to suspend it, tap the power button once. This will transition to the
-  *screenoff* state which will then automatically transition to the *suspend* state
-  unless something is blocking it.
+  *screenoff* state which will then automatically transition to the *suspend*
+  state unless something is blocking it.
 - If the phone is in the *suspend* state and you wish to wake it
   up, tap the power button once (to transition to the *lock* state) and then tap
   it once again to transition to the *unlock* state. (This prevents accidental
@@ -747,7 +776,7 @@ locked. To unlock, the user has to tap any of four quadrants (1 - top left, 2 -
 top right, 3 - bottom left, 4 - bottom right) in a user-defined order. This
 constitutes as the passphrase and is configured via the *$PEANUTBUTTER_PASSCODE*
 environment variable. It takes an integer (arbitrary length) where numbers (1-4)
-correspond to the aforemention quadrants, in that order. 
+correspond to the aforemention quadrants, in that order.
 
 NOTE: The default unlock code is 1132 (top left, top left, bottom left, top
 right).
@@ -792,8 +821,8 @@ SEE ALSO: _sxmo_rtcwake.sh_(1), _mnc_(1)
 Calling and texting is fully functional and should work out-of-the-box if your
 device has a support modem. On devices with a hardware switch such as the
 pinephone or Librem 5, make sure you have the modem killswitch in the enabled
-position. You may also need to wait a little bit after booting before 
-modem functionality becomes available. 
+position. You may also need to wait a little bit after booting before
+modem functionality becomes available.
 
 The scripting behind the scenes works via _mmcli_(1).
 
@@ -830,13 +859,13 @@ finished)
 
 ## SENDING TEXTS
 
-To compose a new text message, the *Texts* entry in the menu has a *Send a Text*
-entry (_sxmo_modemtext.sh_) which first prompts you for a contact (See CONTACTS) or number.
-After choosing the recipient will by default be dropped into your editor (our
-default is _vis_(1)) to compose your message. Once your message is as you'd like
-it, exit the editor using `ZZ`/`:wq!`.  You will now be taken to a new menu to
-confirm your message from which you can edit/send/add recipients/add
-attachments/cancel the message.
+To compose a new text message, the *Texts* entry in the menu has a *Send
+a Text* entry (_sxmo_modemtext.sh_) which first prompts you for a contact
+(See CONTACTS) or number.  After choosing the recipient will by default
+be dropped into your editor (our default is _vis_(1)) to compose your
+message. Once your message is as you'd like it, exit the editor using
+'ZZ'/':wq!'. You will now be taken to a new menu to confirm your message
+from which you can edit/send/add recipients/add attachments/cancel the message.
 
 HOOKS: _sxmo_hook_sendsms.sh_ (what to do when sending sms/mms)
 
@@ -852,10 +881,10 @@ will automatically be displayed in your standard $PAGER.
 While displaying the conversation you can pop out a contextual menu with
 power up button to reply by text or to start a call with the sender
 
-You can also open a "conversation" window with a gesture from the bottom edge. It will
-open your editor and the virtual keyboard to type your sms. Save and close the
-file to send the sms. A new editor will be opened again to type a new
-message.
+You can also open a "conversation" window with a gesture from the bottom
+edge. It will open your editor and the virtual keyboard to type your sms. Save
+and close the file to send the sms. A new editor will be opened again to
+type a new message.
 
 HOOKS: _sxmo_hook_tailtextlog.sh_ (you can edit this to control the look and
 feel of view of message text, e.g., colors, etc.)
@@ -927,8 +956,8 @@ _sxmo_hook_network_pre_down.sh_
 
 ## MOBILE DATA
 
-Mobile data (GSM) can be added via the *Networks* Menu (_sxmo_networks.sh_). It will
-ask for an APN. It is a wrapper around _nmcli_(1).
+Mobile data (GSM) can be added via the *Networks* Menu (_sxmo_networks.sh_). It
+will ask for an APN. It is a wrapper around _nmcli_(1).
 
 ## CONFIGURING MMS
 
@@ -1018,7 +1047,7 @@ This is a just tiny wrapper that invokes your distribution's package manager.
 After you update the sxmo packages themselves, be sure to run
 _sxmo_migrate.sh_(1) to guide you through upgrading your (local) config files
 and hooks, if needed. Your configuration files and hooks may be temporarily
-stashed away until you complete the migration process. This is so the system can 
+stashed away until you complete the migration process. This is so the system can
 remain fully functional at all times. See _sxmo_migrate.sh_(1) for further
 documentation on this.
 
@@ -1032,17 +1061,17 @@ SEE ALSO: _sxmo_migrate.sh_(1)
 
 When a notification comes in, the status bar will indicate this with an icon,
 and the menu will have a *Notifications* entry that also mentioned the number of
-unread notifications. They can be viewed and cleared through this submenu. 
+unread notifications. They can be viewed and cleared through this submenu.
 
 If your device has a green status LED, it will be default be enabled when you
 have unread notifications.
 
 Notifications are mediated by _sxmo_notifs.sh_. Whenever a notification comes in
-or is cleared, then _sxmo_hook_notifications.sh_ will be called with the number of
-notifications. This puts an icon status in the status bar if there are any
-notifications. For each specific notification, _sxmo_hook_notification.sh_ is
-called. This hook can be used, for instance, to forward the notification content
-over a network.
+or is cleared, then _sxmo_hook_notifications.sh_ will be called with the number
+of notifications. This puts an icon status in the status bar if there are any
+notifications. For each specific notification, _sxmo_hook_notification.sh_
+is called. This hook can be used, for instance, to forward the notification
+content over a network.
 
 HOOKS: _sxmo_hook_notifications.sh_ (runs when there is any notification),
 _sxmo_hook_notification.sh_ (runs once for each notification)
@@ -1057,23 +1086,26 @@ When adding a new device, there are three basic steps:
 
 - Determine the *$SXMO_DEVICE_NAME*
 - Add a *sxmo_deviceprofile_${SXMO_DEVICE_NAME}.sh* file to
-  *scripts/deviceprofiles/* in the sxmo-utils source tree. Please send us the patch too.
+  *scripts/deviceprofiles/* in the sxmo-utils source tree. Please send us
+  the patch too.
 
 ## FINDING THE SXMO_DEVICE_NAME
 
-The *$SXMO_DEVICE_NAME* is determined by the following code in *sxmo_init.sh* upon
-boot:
+The *$SXMO_DEVICE_NAME* is determined by the following code in *sxmo_init.sh*
+upon boot:
 
+; editorconfig-checker-disable-next-line
 ```
 tr -c '\0[:alnum:].,-' '_' < /proc/device-tree/compatible | tr '\0' '\n' | head -n1
 ```
 
 ## ADDING A DEVICEPROFILE FILE
 
-In the sxmo-utils source tree navigate to *scripts/deviceprofiles/* and make a file called
-*sxmo_deviceprofile_${SXMO_DEVICE_NAME}.sh*.  This file should contain various
-environment variables that define things unique to your device, e.g., input ids, etc.
-There is a *README.md* in the same directory that will help.
+In the sxmo-utils source tree navigate to *scripts/deviceprofiles/* and make
+a file called *sxmo_deviceprofile_${SXMO_DEVICE_NAME}.sh*.  This file should
+contain various environment variables that define things unique to your
+device, e.g., input ids, etc.  There is a *README.md* in the same directory
+that will help.
 
 ## DEVICE PROFILE VARIABLES
 
@@ -1094,27 +1126,30 @@ The following variables are used in device profiles, see DEVICES.
 	from this input source. This is the name of the input device.
 *SXMO_MONITOR* (display)
 	The name of the output device for the primary display (e.g. DSI-1). The
-	output can be found with `swaymsg -t get_outputs` or `xrandr` when running
-	dwm.
+	output can be found with `swaymsg -t get_outputs` or `xrandr` when
+	running dwm.
 *SXMO_NO_VIRTUAL_KEYBOARD* (input)
-	If defined, all virtual keyboard management is disabled, and some related
-	gesture behavior is changed.
+	If defined, all virtual keyboard management is disabled, and some
+	related gesture behavior is changed.
 *SXMO_POWER_BUTTON* (input)
 	Power button "Identifier" from *swaymsg -t get_inputs* command.
 *SXMO_ROTATE_DIRECTION* (display)
 	The direction to rotate when using the gesture [default: right]
 *SXMO_ROTATE_START* (display)
-	Should the display rotate on start? (useful when the device is landscape by default)
+	Should the display rotate on start? (useful when the device is
+	landscape by default)
 *SXMO_STATES* (states)
 	Space separated list of states this device can be in. See STATES.
 *SXMO_STYLUS_ID* (input)
 	ID (from xinput) for the stylus device [DWM-ONLY] [default: 10]
 *SXMO_SUSPENDABLE_STATES* (states)
-	The list of suspendable states, with their timeout duration [default: "screenoff 3"]
+	The list of suspendable states, with their timeout duration [default:
+	"screenoff 3"]
 *SXMO_TOUCHSCREEN_ID* (input)
 	ID (from xinput) for the touchscreen device [DWM-ONLY] [default: 10]
 *SXMO_VIBRATE_DEV* (misc)
-	Path to vibration device (see sxmo_vibrate.c and clickclack.c) [default: /dev/input/by-path/platform-vibrator-event]
+	Path to vibration device (see sxmo_vibrate.c and clickclack.c) [default:
+	/dev/input/by-path/platform-vibrator-event]
 *SXMO_VIBRATE_STRENGTH* (misc)
 	Strength parameter to pass to sxmo_vibrate [default: 1]
 *SXMO_VOLUME_BUTTON* (input)
@@ -1125,10 +1160,10 @@ The following variables are used in device profiles, see DEVICES.
 	sxmo-utils/scripts/deviceprofiles/sxmo_deviceprofile_xiaomi,beryllium.sh
 	file.
 *SXMO_WOFI_SMALLSCREEN* (display)
-	Can be set to 0 on devices like laptops and desktops which do not have a small screen
-	and to 1 on mobile device with smaller screens. On smaller screens, wofi
-	will be configured to more efficiently make use of the screen real estate.
-	\[default: 1 or unset]
+	Can be set to 0 on devices like laptops and desktops which do not have
+	a small screen and to 1 on mobile device with smaller screens. On
+	smaller screens, wofi will be configured to more efficiently make
+	use of the screen real estate.	\[default: 1 or unset]
 
 # MISC
 
@@ -1174,19 +1209,20 @@ missing on your system. The most relevant ones are:
 *XDG_DATA_DIRS*
 	~/.local/share
 
-The default values for environment variables are set in 
+The default values for environment variables are set in
 */etc/profile.d/sxmo_init.sh* . If you want to override them, use your
-*~/.profile*. Sxmo itself defines the following variables, in alphabetical order:
+*~/.profile*. Sxmo itself defines the following variables, in alphabetical
+order:
 
 
 *SXMO_DEFAULT_COUNTRY*
-	String to indicate the default country sxmo should fallback to when the
-	phone numbers are not country code prefixed. Should be set to a country code
-	(iso-3166) such as *FR* for France, *DE* for Germany, *US* for the Unites
-	States. See CONTACTS.
+	String to indicate the default country sxmo should fallback to when
+	the phone numbers are not country code prefixed. Should be set to a
+	country code (iso-3166) such as *FR* for France, *DE* for Germany,
+	*US* for the Unites States. See CONTACTS.
 *SXMO_KEYBOARD*
-	the virtual keyboard used, defaults to *svkbd-mobile-intl* (_svkbd_(1)) on
-	Xorg on *wvkbd-mobile-intl* on Wayland. (_wvkbd_(1))
+	the virtual keyboard used, defaults to *svkbd-mobile-intl* (_svkbd_(1))
+	on Xorg on *wvkbd-mobile-intl* on Wayland. (_wvkbd_(1))
 *SXMO_KEYBOARD_ARGS*
 	parameters to pass to the virtual keyboard upon launch
 *SXMO_BLOCKDIR*
@@ -1205,29 +1241,30 @@ The default values for environment variables are set in
 	the device name. Sxmo will also load all the variables in
 	*/usr/bin/sxmo_deviceprofile_$SXMO_DEVICE_NAME.sh*, such as id for touch
 	input, whether the device has leds, and so on. See DEVICES.
-*SXMO_LOGDIR* 
-	where sxmo logs metadata about calls and texts received. Under this
-	directory, there will be several subdirectories, one for each number, which
-	contain the content of the text messages received. (~/.local/share/modem)
-*SXMO_MENU* 
-	The menu program to use. This must be either _dmenu_(1), _bemenu_(1) or
-	_wofi_(1), you can not just specify an arbitrary binary here as Sxmo must
-	have internal support for it.
+*SXMO_LOGDIR*
+	where sxmo logs metadata about calls and texts received. Under
+	this directory, there will be several subdirectories, one for
+	each number, which contain the content of the text messages
+	received. (~/.local/share/modem)
+*SXMO_MENU*
+	The menu program to use. This must be either _dmenu_(1), _bemenu_(1)
+	or _wofi_(1), you can not just specify an arbitrary binary here as
+	Sxmo must have internal support for it.
 *SXMO_NOTCH*
-	Set SXMO_NOTCH to a string to use for (under) the notch, the length of the
-	string determines the width, do *NOT* use spaces or tabs.
+	Set SXMO_NOTCH to a string to use for (under) the notch, the length
+	of the string determines the width, do *NOT* use spaces or tabs.
 *SXMO_NOTCH_PRIO*
 	Integer value determining where to place the notch in relation to other
 	sxmobar components. Value is trial and error (default is 29).
 *SXMO_NOTIFDIR*
 	The directory where notifications are stored (mediated by
 	_sxmo_notifs.sh_)
-*SXMO_OS* 
+*SXMO_OS*
 	the distribution (postmarketos, archlinux, etc.)
 *SXMO_TERMINAL*
-	Terminal to launch. Defaults to _foot_(1)  on wayland or _st_(1) on Xorg.
-	Launching a terminal is mediated via _sxmo_terminal.sh_, which reads this
-	variable.
+	Terminal to launch. Defaults to _foot_(1)  on wayland or _st_(1)
+	on Xorg.  Launching a terminal is mediated via _sxmo_terminal.sh_,
+	which reads this variable.
 *SXMO_RINGTONE*
 	The audio file to play when the phone is ringing.
 *SXMO_RINGNUMBER*
@@ -1235,11 +1272,12 @@ The default values for environment variables are set in
 *SXMO_STATE*
 	the file containing the current state
 *SXMO_SWAY_SCALE*
-	the scaling factor to use for sway 
+	the scaling factor to use for sway
 *SXMO_TEXTSOUND*
 	The audio file to play when the phone is receives a text.
 *SXMO_VIBRATE_STRENGTH*
-	The vibration strength to pass to the haptic feedback when a text arrives. 
+	The vibration strength to pass to the haptic feedback when a text
+	arrives.
 *SXMO_WM*
 	the window manager used (sway or dwm)
 
@@ -1259,11 +1297,12 @@ Other relevant environment variables are, in alphabetical order:
 	default text editor
 *MOZ_ENABLE_WAYLAND*
 	Set to 1 when running under Wayland.
-*PATH* 
-	the system path, this will be set to look in
-	~/.config/sxmo/hooks/$SXMO_DEVICE_NAME/,
-	/usr/share/sxmo/hooks/$SXMO_DEVICE_NAME/,  ~/.config/sxmo/hooks/, and
-	~/usr/share/sxmo/hooks/ before the regular PATH the operating system sets.
+*PATH*
+	the system path, this will be set to look
+	in ~/.config/sxmo/hooks/$SXMO_DEVICE_NAME/,
+	/usr/share/sxmo/hooks/$SXMO_DEVICE_NAME/,  ~/.config/sxmo/hooks/,
+	and ~/usr/share/sxmo/hooks/ before the regular PATH the operating
+	system sets.
 *SDL_VIDEODRIVER*
 	Set to value *wayland* when running under Wayland.
 *SHELL*
@@ -1287,7 +1326,8 @@ list here.
 
 ~/.config/sxmo - most sxmo config files
 
-~/.config/sxmo/profile - profile where you can customise environment variables. See ENVIRONMENT.
+~/.config/sxmo/profile - profile where you can customise environment
+variables. See ENVIRONMENT.
 
 ~/.config/sxmo/hooks - your user-defined hooks. See HOOKS.
 
@@ -1316,38 +1356,41 @@ Former maintainers:
 We have the following support channels for questions and bug reports:
 
 *~mil/sxmo-announce@lists.sr.ht* (e-mail)
-	This is a low-volume read-only mailing list used for announcing new package
-	releases. See https://lists.sr.ht/~mil/sxmo-announce . 
+	This is a low-volume read-only mailing list used for announcing new
+	package releases. See https://lists.sr.ht/~mil/sxmo-announce .
 
 *~mil/sxmo-devel@lists.sr.ht* (e-mail)
-	This is our primary asynchronous *developer* support channel where you can
-	send code contributions as patches via _git-send-email_(1). See https://lists.sr.ht/~mil/sxmo-devel .
+	This is our primary asynchronous *developer* support channel where you
+	can send code contributions as patches via _git-send-email_(1). See
+	https://lists.sr.ht/~mil/sxmo-devel .
 
 *~mil/sxmo-user@lists.sr.ht* (e-mail)
-	This is our primary asynchronous *user* support channel where you can send
-	questions, bug reports, and featVure requests. Please check if your question
-	is not already answered before posting. Here you can also discuss the
-	general goals of the project, your experience daily driving, and have other
-	fun discussions with the Sxmo community. See https://lists.sr.ht/~mil/sxmo-user .
+	This is our primary asynchronous *user* support channel where you can
+	send questions, bug reports, and featVure requests. Please check if
+	your question is not already answered before posting. Here you can
+	also discuss the general goals of the project, your experience daily
+	driving, and have other fun discussions with the Sxmo community. See
+	https://lists.sr.ht/~mil/sxmo-user.
 
 *https://todo.sr.ht/~mil/sxmo-tickets* (web)
-	This is our bug/feature tracker. It is for confirmed bugs and tracking
-	feature requests. Not for user support. See https://todo.sr.ht/~mil/sxmo-tickets .
+	This is our bug/feature tracker. It is for confirmed bugs
+	and tracking feature requests. Not for user support. See
+	https://todo.sr.ht/~mil/sxmo-tickets.
 
 *#sxmo* (IRC)
 	We have the channel *#sxmo* and *#sxmo-offtopic* on the OFTC IRC Network
-	(*irc.oftc.net*). Here you can talk to Sxmo users and developers in
-	realtime. Moreover, you can get help with Sxmo and related projects. Please
-	stay around for answers when asking questions. A web-based chat is available
-	via https://webchat.oftc.net/?channels=#sxmo
+	(*irc.oftc.net*). Here you can talk to Sxmo users and developers
+	in realtime. Moreover, you can get help with Sxmo and related
+	projects. Please stay around for answers when asking questions. A
+	web-based chat is available via https://webchat.oftc.net/?channels=#sxmo
 
 *#sxmo:postmarketos.org* (Matrix)
 	This is a Matrix channel which is bridged to the IRC chat. See
 	https://matrix.to/#/#sxmo:postmarketos.org .
 
 *PostmarketOS Wiki* (web)
-	The postmarketOS Wiki contains user-maintained Tips & Tricks pages for Sxmo
-	like https://wiki.postmarketos.org/wiki/Sxmo/Tips_and_Tricks . 
+	The postmarketOS Wiki contains user-maintained Tips & Tricks pages
+	for Sxmo like https://wiki.postmarketos.org/wiki/Sxmo/Tips_and_Tricks .
 
 There are a number of communities working on FOSS mobile distros, middleware,
 apps, and hardware development. You can join the other chatrooms related to FOSS

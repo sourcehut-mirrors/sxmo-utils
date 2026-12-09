@@ -12,3 +12,8 @@ indent_style = tab
 spaces_around_operators = true
 charset = utf-8
 trim_trailing_whitespace = true
+
+[*.scd]
+insert_final_newline = true
+max_line_length = 80
+trim_trailing_whitespace = true

@@ -15,7 +15,8 @@ This script manipulates the brightness of your screen.
 # SUBCOMMANDS
 
 *silent*
-	Prevents notification with (w/x)ob. Use this as first arg to below options.
+	Prevents notification with (w/x)ob. Use this as first arg to below
+	options.
 
 *notify*
 	Notify with (w/x)ob current brightness.
@@ -27,7 +28,8 @@ This script manipulates the brightness of your screen.
 	Up the brightness by 5%% or if VALUE supplied, by VALUE.
 
 *down* <VALUE>
-	Lower the brightness by 5%% or if VALUE supplied, by VALUE. Caps out at SXMO_MIN_BRIGHTNESS.
+	Lower the brightness by 5%% or if VALUE supplied, by VALUE. Caps
+	out at SXMO_MIN_BRIGHTNESS.
 
 *getvalue*
 	Get current value.
