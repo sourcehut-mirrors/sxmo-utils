@@ -333,11 +333,11 @@ rivertogglelayout() {
 
 # switch focus {{{
 i3switchfocus() {
-	sxmo_wmmenu.sh i3windowswitcher
+	sxmo_wmmenu.sh windowswitcher
 }
 
 swayswitchfocus() {
-	sxmo_wmmenu.sh swaywindowswitcher
+	sxmo_wmmenu.sh windowswitcher
 }
 
 dwmswitchfocus() {
