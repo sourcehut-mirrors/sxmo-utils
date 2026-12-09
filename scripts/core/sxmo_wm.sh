@@ -17,6 +17,15 @@ swi3msg() {
 }
 
 # Output Power Management {{{
+
+_helpdisplay() {
+	cat <<-EOF >&2
+		display: power displays on/off
+
+		Usage: <on|off>
+	EOF
+}
+
 xorgdisplay() {
 	case "$1" in
 		off)
@@ -35,8 +44,8 @@ xorgdisplay() {
 			fi
 			;;
 		*)
-			printf 'sxmo_wm.sh display: unknown command "%s"\n' "$1" >&2
-			printf 'Usage: sxmo_wm.sh display [on|off]\n' >&2
+			_helpdisplay
+			return 1
 			;;
 	esac
 }
@@ -53,8 +62,8 @@ wldisplay() {
 			fi
 			;;
 		*)
-			printf 'sxmo_wm.sh display: unknown command "%s"\n' "$1" >&2
-			printf 'Usage: sxmo_wm.sh display [on|off]\n' >&2
+			_helpdisplay
+			return 1
 			;;
 	esac
 }
@@ -81,87 +90,113 @@ wm_generic_dpms() {
 # }}}
 
 # inputevent {{{
+
+_helpinputevent() {
+	# editorconfig-checker-disable-next-line
+	cat <<-EOF >&2
+		inputevent: probe/enable/disable input devices
+
+		Usage: <kind> [command]
+
+		Kinds:
+		  - touchscreen
+		  - stylus
+		Commands:
+		  - get: display the current state (default)
+		  - on: enable the input device
+		  - off: disable the input device
+	EOF
+}
+
 xorginputevent() {
-	if [ "$1" = "touchscreen" ]; then
-		TOUCH_POINTER_ID="$SXMO_TOUCHSCREEN_ID"
-	elif [ "$1" = "stylus" ]; then
-		TOUCH_POINTER_ID="$SXMO_STYLUS_ID"
-	fi
+	case "$1" in
+		touchscreen) target="$SXMO_TOUCHSCREEN_ID" ;;
+		stylus) target="$SXMO_STYLUS_ID" ;;
+		*) _helpinputevent; return 1 ;;
+	esac
+	shift
+	case "$1" in
+		on|off|get) command="$1"; shift ;;
+		"") command="get" ;;
+	esac
 
-	if [ -z "$TOUCH_POINTER_ID" ]; then
-		echo "not found"
-		return 0
-	fi
-
-	STATE=off
-	if xinput list-props "$TOUCH_POINTER_ID" | \
+	current=off
+	if xinput list-props "$target" | \
 		grep "Device Enabled" | \
 		grep -q "1$"; then
-		STATE=on
+		current=on
 	fi
 
-	if [ -z "$2" ]; then
-		printf %s "$STATE"
-	elif [ "$2" = on ] && [ "$STATE" != on ]; then
-		xinput enable "$TOUCH_POINTER_ID"
-	elif [ "$2" = off ] && [ "$STATE" != off ] ; then
-		xinput disable "$TOUCH_POINTER_ID"
+	if [ "$command" = get ]; then
+		printf "%s\n" "$current"
+	elif [ "$command" = on ] && [ "$current" != on ]; then
+		xinput enable "$target"
+	elif [ "$command" = off ] && [ "$current" != off ] ; then
+		xinput disable "$target"
 	fi
 }
 
 swayinputevent() {
-	if [ "$1" = "touchscreen" ]; then
-		TOUCH_POINTER_ID="touch"
-	elif [ "$1" = "stylus" ]; then
-		TOUCH_POINTER_ID="tablet_tool"
-	fi
+	case "$1" in
+		touchscreen) target="touch" ;;
+		stylus) target="tablet_tool" ;;
+		*) _helpinputevent; return 1 ;;
+	esac
+	shift
+	case "$1" in
+		on|off|get) command="$1"; shift ;;
+		"") command="get" ;;
+	esac
 
 	# If we dont have any matching input
 	if ! swaymsg -t get_inputs \
-		| jq -r ".[] | select(.type == \"$TOUCH_POINTER_ID\" )" \
+		| jq -r ".[] | select(.type == \"$target\" )" \
 		| grep -q .; then
 
-		if [ -z "$2" ]; then
-			printf "not found"
-			exit 0
-		else
-			exit 0
+		if [ "$command" = get ]; then
+			printf "not found\n"
 		fi
+		return
 	fi
 
-	STATE=on
+	current=on
 	if swaymsg -t get_inputs \
-		| jq -r ".[] | select(.type == \"$TOUCH_POINTER_ID\" ) | .libinput.send_events" \
+		| jq -r ".[] | select(.type == \"$target\" ) | .libinput.send_events" \
 		| grep -q "disabled"; then
-		STATE=off
+		current=off
 	fi
 
-	if [ -z "$2" ]; then
-		printf %s "$STATE"
-	elif [ "$2" = on ] && [ "$STATE" != on ]; then
-		swaymsg "input type:$TOUCH_POINTER_ID events enabled" > /dev/null
-	elif [ "$2" = off ] && [ "$STATE" != off ] ; then
-		swaymsg "input type:$TOUCH_POINTER_ID events disabled" > /dev/null
+	if [ "$command" = get ]; then
+		printf "%s\n" "$current"
+	elif [ "$command" = on ] && [ "$current" != on ]; then
+		swaymsg "input type:$target events enabled" > /dev/null
+	elif [ "$command" = off ] && [ "$current" != off ] ; then
+		swaymsg "input type:$target events disabled" > /dev/null
 	fi
 }
 
 riverinputevent() {
-	if [ "$1" = "touchscreen" ]; then
-		TOUCH_POINTER_ID="touch*"
-	elif [ "$1" = "stylus" ]; then
-		TOUCH_POINTER_ID="tablet_tool*"
-	fi
+	case "$1" in
+		touchscreen) target="touch*" ;;
+		stylus) target="tablet_tool*" ;;
+		*) _helpinputevent; return 1 ;;
+	esac
+	shift
+	case "$1" in
+		on|off|get) command="$1"; shift ;;
+		"") command="get" ;;
+	esac
 
-	if ! riverctl list-inputs | grep -q "$TOUCH_POINTER_ID"; then
+	if ! riverctl list-inputs | grep -q "$target"; then
 		printf "not found"
 		exit 0
 	fi
 
 	# river does not expose input device enabled/disabled states
-	if [ "$2" = on ]; then
-		riverctl input "$TOUCH_POINTER_ID" events enabled
-	elif [ "$2" = off ] ; then
-		riverctl input "$TOUCH_POINTER_ID" events disabled
+	if [ "$command" = on ]; then
+		riverctl input "$target" events enabled
+	elif [ "$command" = off ] ; then
+		riverctl input "$target" events disabled
 	fi
 }
 # }}}
@@ -501,8 +536,31 @@ wm_generic_configmenuentry() {
 # }}}
 
 dispatch() {
-	if [ "$#" -lt 1 ]; then
-		echo "Usage: sxmo_wm.sh <command>" >&2
+	if [ "$#" -lt 1 ] || [ "$1" = -h ]; then
+		# editorconfig-checker-disable-next-line
+		cat <<-EOF >&2
+			Abstracted control over the current compositor.
+
+			Usage: $(basename "$0") [option] <subcommand> args...
+
+			Options:
+			  -h: print this help text
+
+			Subcommands:
+			  display <on|off>: power on/off output devices
+			  inputevent: probe/enable/disable input devices
+			  focusedwindow: display the app name and title of the focused window
+			  paste: paste from the clipboard
+			  exec: make the compositor to run the rest of the command
+			  execwait: make the compositor to run the command, wait for it to complete
+			  togglelayout: toggle the layout for the focused window group
+			  togglebar: toggle the status bar
+			  nextworkspace: focus the next workspace
+			  previousworkspace: focus the previous workspace
+			  moveworkspace: move the focused window to another workspace
+			  movenextworkspace: move the focused window to the next workspace
+			  movepreviousworkspace: move the focused window to the previous workspace
+		EOF
 		return 1
 	fi
 
