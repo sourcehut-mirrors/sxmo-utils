@@ -101,6 +101,9 @@ _helpinputevent() {
 		Kinds:
 		  - touchscreen
 		  - stylus
+		  - keyboard
+		  - pointer
+		  - touchpad
 		Commands:
 		  - get: display the current state (default)
 		  - on: enable the input device
@@ -112,6 +115,9 @@ xorginputevent() {
 	case "$1" in
 		touchscreen) target="$SXMO_TOUCHSCREEN_ID" ;;
 		stylus) target="$SXMO_STYLUS_ID" ;;
+		keyboard) target="$SXMO_KEYBOARD_ID" ;;
+		pointer) target="$SXMO_POINTER_ID" ;;
+		touchpad) target="$SXMO_TOUCHPAD_ID" ;;
 		*) _helpinputevent; return 1 ;;
 	esac
 	shift
@@ -144,6 +150,9 @@ swayinputevent() {
 	case "$1" in
 		touchscreen) target="touch" ;;
 		stylus) target="tablet_tool" ;;
+		keyboard) target="keyboard" ;;
+		pointer) target="pointer" ;;
+		touchpad) target="touchpad" ;;
 		*) _helpinputevent; return 1 ;;
 	esac
 	shift
@@ -190,6 +199,9 @@ riverinputevent() {
 	case "$1" in
 		touchscreen) target="touch*" ;;
 		stylus) target="tablet_tool*" ;;
+		keyboard) target="keyboard*" ;;
+		pointer) target="pointer*" ;;
+		touchpad) target="touchpad*" ;;
 		*) _helpinputevent; return 1 ;;
 	esac
 	shift
