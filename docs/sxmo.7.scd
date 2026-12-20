@@ -1080,7 +1080,7 @@ _sxmo_hook_notification.sh_ (runs once for each notification)
 
 This section describes how to add a new device to sxmo. If you are instead
 looking for what devices are suitable to run Sxmo, then check the **postmarketOS
-device page** at https://wiki.postmarketos.org/wiki/Devices instead.
+device page** at https://wiki.nura.eco/wiki/Devices instead.
 
 When adding a new device, there are three basic steps:
 
@@ -1260,7 +1260,7 @@ order:
 	The directory where notifications are stored (mediated by
 	_sxmo_notifs.sh_)
 *SXMO_OS*
-	the distribution (postmarketos, archlinux, etc.)
+	the distribution (nura, archlinux, etc.)
 *SXMO_TERMINAL*
 	Terminal to launch. Defaults to _foot_(1)  on wayland or _st_(1)
 	on Xorg.  Launching a terminal is mediated via _sxmo_terminal.sh_,
@@ -1384,13 +1384,13 @@ We have the following support channels for questions and bug reports:
 	projects. Please stay around for answers when asking questions. A
 	web-based chat is available via https://webchat.oftc.net/?channels=#sxmo
 
-*#sxmo:postmarketos.org* (Matrix)
+*#sxmo:nura.eco* (Matrix)
 	This is a Matrix channel which is bridged to the IRC chat. See
-	https://matrix.to/#/#sxmo:postmarketos.org .
+	https://matrix.to/#/#sxmo:nura.eco .
 
-*PostmarketOS Wiki* (web)
-	The postmarketOS Wiki contains user-maintained Tips & Tricks pages
-	for Sxmo like https://wiki.postmarketos.org/wiki/Sxmo/Tips_and_Tricks .
+*Nura Wiki* (web)
+	The Nura Wiki contains user-maintained Tips & Tricks pages
+	for Sxmo like https://wiki.nura.eco/wiki/Sxmo/Tips_and_Tricks .
 
 There are a number of communities working on FOSS mobile distros, middleware,
 apps, and hardware development. You can join the other chatrooms related to FOSS

@@ -25,7 +25,7 @@
 command -v firefox >/dev/null && export BROWSER=firefox
 
 # Prepopulate Subreddits menu with custom subreddits
-#export SXMO_SUBREDDITS="postmarketos pinephoneOfficial pinephone unixporn"
+#export SXMO_SUBREDDITS="nura pinephoneOfficial pinephone unixporn"
 
 # Change the used terminal command
 # export SXMO_TERMINAL="st"

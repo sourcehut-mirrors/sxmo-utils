@@ -37,7 +37,7 @@ update_nixos() {
 sxmo_wakelock.sh lock sxmo_upgrading infinite
 
 case "$SXMO_OS" in
-	alpine|postmarketos) update_apk;;
+	alpine|nura) update_apk;;
 	arch|archarm) update_pacman;;
 	nixos) update_nixos;;
 esac

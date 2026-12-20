@@ -40,7 +40,7 @@ if [ $# -gt 0 ]; then
 	set -e
 
 	case "$SXMO_OS" in
-		alpine|postmarketos) change_alpine "$@";;
+		alpine|nura) change_alpine "$@";;
 		arch|archarm|debian) change_systemd "$@";;
 		nixos) echo "Change the timezone in configuration.nix with time.timeZone = \"[timezone]\"";;
 		*) echo "Changing the timezone isn't implemented on your distro yet";;
