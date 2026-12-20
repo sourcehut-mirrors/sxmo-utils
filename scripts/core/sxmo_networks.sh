@@ -178,7 +178,7 @@ addhotspotusbmenu() {
 	[ -z "$CONNNAME" ] && return
 	echo "$CONNNAME" | grep -q "Close Menu" && return
 
-	# TODO: restart udhcpd after disconnecting on postmarketOS
+	# TODO: restart udhcpd after disconnecting on Nura
 	notify_success "Adding hotspot" \
 		nmcli c add type ethernet ifname usb0 con-name "$CONNNAME" \
 		ipv4.method shared

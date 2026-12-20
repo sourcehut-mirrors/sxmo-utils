@@ -91,7 +91,7 @@ A brief overview of sxmo's features (in order of presentation):
 And more (not documented here):
 - *SSH as a first class citizen*: Log into your phone over ssh and have full
   access to all sxmo menus and functionality.
-- *Alpine Linux / PmOS Based Images*: postmarketOS's infrastructure bakes
+- *Alpine Linux / Nura Based Images*: Nura's infrastructure bakes
   images that bundle sxmo and pmOS (based on Alpine Linux) which keeps things
   small, simple, and pragmatic
 
@@ -163,7 +163,7 @@ The services are typically installed in */usr/share/sxmo/configs/services* or
 */usr/share/sxmo/configs/external_services*. The difference between the two is
 that the latter services are for programs that aren't provided by sxmo-utils,
 and often conflict with (systemd) services already provided by distributions
-other than Alpine/postmarketOS. Depending on your distribution, they may not be
+other than Alpine/Nura. Depending on your distribution, they may not be
 used.
 
 *bonsaid*
@@ -791,7 +791,7 @@ See _peanutbutter_(1).
 
 Sxmo ensures that cron jobs run and will actively wake the phone from sleep
 temporarily to this end. The cron daemon is installed but not enabled in
-postmarketOS. Cron has to be started manually with *rc-service crond start* and
+Nura. Cron has to be started manually with *rc-service crond start* and
 set to start on boot with *rc-update add crond default*. We use a little program
 called _mnc_(1) to wake the phone up just before the next planned cron job. We
 also wrap some sxmo logic in _sxmo_rtcwake_(1) which launches the cronjob and
@@ -1035,7 +1035,7 @@ To enable bluetooth, toggle it in *Config*. A *Bluetooth Menu*
 # UPDATING
 
 Sxmo's packages are typically distributed via your Linux distribution (e.g.
-postmarketOS). To update run:
+Nura). To update run:
 
 ```
 sxmo_upgrade.sh
@@ -1079,7 +1079,7 @@ _sxmo_hook_notification.sh_ (runs once for each notification)
 # DEVICES
 
 This section describes how to add a new device to sxmo. If you are instead
-looking for what devices are suitable to run Sxmo, then check the **postmarketOS
+looking for what devices are suitable to run Sxmo, then check the **Nura
 device page** at https://wiki.nura.eco/wiki/Devices instead.
 
 When adding a new device, there are three basic steps:

@@ -79,7 +79,7 @@ is up-to-date with the system-supplied defaults.
 
 ##  RESOLVING SYSTEM CONFIGURATIONS ON SYSTEM UPGRADE AND MAKE
 
-_apk_(1), on postmarketOS, will install new configs as *.apk-new* on upgrades
+_apk_(1), on Nura, will install new configs as *.apk-new* on upgrades
 if you have modified the original config in */etc*. Moreover, when hacking
 on Sxmo, you will often run *make install* and this may _modify_ a config in
 */etc* from apk's perspective. You can merge apk's config changes by running

@@ -23,7 +23,7 @@ fi
 
 
 if [ "$SXMO_DEVICE_NAME" = "google,b4s4-sdm670" ]; then #(google pixel 3a)
-	# Quoting Richard Acayan from: https://gitlab.nura.eco/postmarketOS/pmaports/-/merge_requests/5400/ :
+	# Quoting Richard Acayan from: https://gitlab.nura.eco/nura/pmaports/-/merge_requests/5400/ :
 	#
 	# There is a bug in FastRPC when waking from suspend. Since HexagonRPCD is
 	# currently only useful for a few moments when the ADSP is requesting the
